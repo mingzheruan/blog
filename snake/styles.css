@@ -1,0 +1,97 @@
+:root {
+  --bg: #0e1116;
+  --panel: #161a22;
+  --text: #e6edf3;
+  --muted: #9aa4b2;
+  --accent: #3fb950;
+  --danger: #f85149;
+  --grid: #1f2632;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  display: grid;
+  place-items: center;
+}
+
+.app {
+  width: min(94vw, 820px);
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.scoreboard { display: grid; gap: 4px; text-align: right; }
+
+.main {
+  background: var(--panel);
+  border: 1px solid #242b36;
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+}
+
+canvas#game {
+  width: min(90vw, 640px);
+  height: auto;
+  max-height: 70vh;
+  image-rendering: pixelated;
+  background: #0b0f14;
+  border: 1px solid #2a3240;
+  border-radius: 8px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn {
+  background: #222834;
+  color: var(--text);
+  border: 1px solid #2a3240;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.btn:hover { border-color: #3a465c; }
+
+.hint { color: var(--muted); display: flex; gap: 12px; font-size: 0.9rem; flex-wrap: wrap; }
+
+.overlay {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  width: clamp(280px, 80%, 520px);
+  min-height: 120px;
+  background: rgba(10, 14, 20, 0.8);
+  color: var(--text);
+  border: 1px solid #2a3240;
+  border-radius: 10px;
+  backdrop-filter: blur(2px);
+}
+
+.hidden { display: none; }
+
+/* Container to position overlay over canvas */
+.main { position: relative; }
